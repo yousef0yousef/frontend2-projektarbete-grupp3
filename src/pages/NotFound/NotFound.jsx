@@ -2,7 +2,7 @@ function NotFound () {
 
     return(
     <>
-    <h2>Error 404: Sidan Finns inte</h2>
+    <h1>Error 404: Sidan Finns inte</h1>
     </>)
 }
 export default NotFound
