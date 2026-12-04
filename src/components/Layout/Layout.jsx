@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router-dom"
-import "./layout.module.css"
+
 function Layout () {
 
     return (
@@ -17,7 +17,7 @@ function Layout () {
             <Outlet />
         </main>
         <footer>
-
+        <p>&copy; 2026</p>
         </footer>
         </>
     )

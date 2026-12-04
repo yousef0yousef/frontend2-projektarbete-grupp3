@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
-import "./style.module.css"
+
+import Card from "../../components/Card/Card"
 function Home () {
 const [lander, setLander] = useState(null)
 const [loading, setLoading] = useState(true)
@@ -26,13 +27,13 @@ const [error, setError] = useState(false)
     )
 
     if (loading) {return <p>laddar...</p> }
-    
+
     if (error) {return <p>{error}</p>}
-    console.log(lander)
+    
     
     return (
         <>
-        {lander.map(item => <p>{item.name}</p>)}
+        {lander.map(item => <section ><Card lander={item} key={item.area}/></section>)}
 
         </>
     )
