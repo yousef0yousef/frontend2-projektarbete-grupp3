@@ -10,7 +10,6 @@ function Layout () {
                 <Link to="/sok">Sök</Link>
                 <Link to="/min-samling">Min Samling</Link>
             </nav>
-            <h1>Välkommen till Namn på vår webbsida</h1>
         </header>
         <main>
             <Outlet />

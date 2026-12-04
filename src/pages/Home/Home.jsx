@@ -27,16 +27,17 @@ const [error, setError] = useState(false)
         }, []
     )
 
-    if (loading) {return <p>laddar...</p> }
+    if (loading) {return <p>Laddar...</p> }
 
     if (error) {return <p>{error}</p>}
     
     
     return (
         <>
+        <h1 style={{textAlign: "center"}}>Välkommen till (webbsidans namn) </h1>
         {lander.map(item => (
             <section key={item.area}>
-            <Link to={`/land/${item.area}`} >
+            <Link to={`/land/${item.alpha3Code}`} >
             <Card lander={item} />
             </Link>
             </section>))}
