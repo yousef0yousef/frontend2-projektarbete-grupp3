@@ -29,7 +29,7 @@ useEffect(
 
     if (error) {return <p>{error}</p>}
     
-console.log(land)
+
     return(
     <>
     <h1>{land.name}</h1>
