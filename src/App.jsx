@@ -14,7 +14,7 @@ function App() {
 <Routes>
   <Route path='/' element={<Layout />}>
     <Route index element={<Home />} />
-      <Route path='/land' element={<Lander />} />
+      <Route path='/land/:area' element={<Lander />} />
       <Route path='/sok' element={<Sok />} />
       <Route path='/min-samling' element={<MinSamling />} />
       <Route path='*' element={<NotFound />} />

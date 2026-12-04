@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 
 import Card from "../../components/Card/Card"
+import { Link } from "react-router-dom"
 function Home () {
 const [lander, setLander] = useState(null)
 const [loading, setLoading] = useState(true)
@@ -33,7 +34,12 @@ const [error, setError] = useState(false)
     
     return (
         <>
-        {lander.map(item => <section ><Card lander={item} key={item.area}/></section>)}
+        {lander.map(item => (
+            <section key={item.area}>
+            <Link to={`/land/${item.area}`} >
+            <Card lander={item} />
+            </Link>
+            </section>))}
 
         </>
     )
