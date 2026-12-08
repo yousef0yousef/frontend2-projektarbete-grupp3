@@ -1,13 +1,16 @@
+import { Link } from "react-router-dom"
 
-
-function Card ({lander}) {
+function Card ({name, flag, alphaCode}) {
 
     
     return (
         
         <div >
-            <img src={lander.flags.png} alt={`Bild på ${lander.name}s flagga`} />
-            <h2>{lander.name}</h2>
+            <img src={flag} alt={`Bild på ${name}s flagga`} />
+            <h2>{name}</h2>
+            <Link to={`/land/${alphaCode}`} >
+            <button>Visa mer info</button>
+            </Link>
             
         </div>
         
