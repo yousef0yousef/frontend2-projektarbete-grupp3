@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 
 import Card from "../../components/Card/Card"
 function Home () {
-const [lander, setLander] = useState(null)
+const [countries, setCountries] = useState(null)
 const [loading, setLoading] = useState(true)
 const [error, setError] = useState(false)
 
@@ -15,7 +15,7 @@ const [error, setError] = useState(false)
             if(!res.ok) {throw new Error("Failed to fetch data")}
             
             const data = await res.json();
-            setLander(data);
+            setCountries(data);
         }
         catch (error) {setError(error.message)}
 
@@ -35,7 +35,7 @@ const [error, setError] = useState(false)
         <>
         <h1 style={{textAlign: "center"}}>Välkommen till (webbsidans namn) </h1>
         <section>
-        {lander.map(item => (
+        {countries.map(item => (
             <Card key={item.alpha3Code} name={item.name} flag={item.flags.png} alphaCode={item.alpha3Code} />
             ))}
             </section>

@@ -7,8 +7,8 @@ function Layout () {
         <header>
             <nav>
                 <Link to="/">Hem</Link>
-                <Link to="/search">Sök</Link>
-                <Link to="/my-collection">Min Samling</Link>
+                <Link to="/sok">Sök</Link>
+                <Link to="/samling">Min Samling</Link>
             </nav>
         </header>
         <main>

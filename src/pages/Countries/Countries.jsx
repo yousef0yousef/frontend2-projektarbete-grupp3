@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom"
 
 function Countries () {
 const { alpha3Code } = useParams();
-const [land , setLand] = useState(null)
+const [country , setCountry] = useState(null)
 const [loading, setLoading] = useState(true)
 const [error, setError] = useState(false)
 
@@ -16,7 +16,7 @@ useEffect(
                  if(!res.ok) {throw new Error("Kunde inte fetcha landets information")}
             
             const data = await res.json();
-            setLand(data);
+            setCountry(data);
         }
         catch (error) {setError(error.message)}
 
@@ -32,7 +32,7 @@ useEffect(
 
     return(
     <>
-    <h1>{land.name}</h1>
+    <h1>{country.name}</h1>
     </>)
 }
 export default Countries
