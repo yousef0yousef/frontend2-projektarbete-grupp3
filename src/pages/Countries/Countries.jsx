@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"
 
-function Lander () {
+function Countries () {
 const { alpha3Code } = useParams();
 const [land , setLand] = useState(null)
 const [loading, setLoading] = useState(true)
@@ -35,4 +35,4 @@ useEffect(
     <h1>{land.name}</h1>
     </>)
 }
-export default Lander
+export default Countries

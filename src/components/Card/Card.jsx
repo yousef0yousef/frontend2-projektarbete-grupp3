@@ -8,7 +8,7 @@ function Card ({name, flag, alphaCode}) {
         <div >
             <img src={flag} alt={`Bild på ${name}s flagga`} />
             <h2>{name}</h2>
-            <Link to={`/land/${alphaCode}`} >
+            <Link to={`/country/${alphaCode}`} >
             <button>Visa mer info</button>
             </Link>
             
