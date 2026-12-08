@@ -35,12 +35,13 @@ const [error, setError] = useState(false)
     return (
         <>
         <h1 style={{textAlign: "center"}}>Välkommen till (webbsidans namn) </h1>
+        <section key={item.alpha3Code}>
         {lander.map(item => (
-            <section key={item.alpha3Code}>
             <Link to={`/land/${item.alpha3Code}`} >
             <Card lander={item} />
             </Link>
-            </section>))}
+            ))}
+            </section>
 
         </>
     )
