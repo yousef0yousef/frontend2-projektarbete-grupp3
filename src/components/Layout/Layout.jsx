@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom"
+import {  NavLink, Outlet } from "react-router-dom"
 
 function Layout () {
 
@@ -6,9 +6,9 @@ function Layout () {
         <>
         <header>
             <nav>
-                <Link to="/">Hem</Link>
-                <Link to="/sok">Sök</Link>
-                <Link to="/samling">Min Samling</Link>
+                <NavLink to="/">Hem</NavLink>
+                <NavLink to="/sok">Sök</NavLink>
+                <NavLink to="/samling">Min Samling</NavLink>
             </nav>
         </header>
         <main>
