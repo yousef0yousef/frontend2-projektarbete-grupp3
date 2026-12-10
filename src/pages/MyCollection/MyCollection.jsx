@@ -1,34 +1,42 @@
-
-import { useFavorites } from "../../context/FavoritesContext";
+import { useContext } from "react";
+import { Link } from "react-router-dom";
+import { FavoritesContext } from "../../context/FavoritesContext";
+import Card from "../../components/Card/Card";
 
 function MyCollection() {
-  const { favorites, toggleFavorite } = useFavorites();
+    const { favorites, toggleFavorite } = useContext(FavoritesContext);
 
-  return (
-    <div>
-      <h1>My Collection</h1>
+    if (favorites.length === 0) {
+        return (
+            <>
+                <h1>Min samling</h1>
+                <p>Du har inga favoriter än</p>
+                <Link to="/">Gå till Hem</Link>
+            </>
+        );
+    }
 
-      {favorites.length === 0 ? (
-        <p>Du har inga favoritländer ännu.</p>
-      ) : (
-        favorites.map((country) => (
-          <div key={country.alpha2Code}>
-            <img
-              src={country.flags?.png}
-              alt={`Flagga för ${country.name}`}
-              width="100"
-            />
+    return (
+        <>
+            <h1>Min samling</h1>
 
-            <h2>{country.name}</h2>
+            <section>
+                {favorites.map((fav) => (
+                    <div key={fav.alpha3Code}>
+                        <Card
+                            name={fav.name}
+                            flag={fav.flag ?? fav.flags?.png}
+                            alphaCode={fav.alpha3Code}
+                        />
 
-            <button onClick={() => toggleFavorite(country)}>
-              Ta bort från favoriter
-            </button>
-          </div>
-        ))
-      )}
-    </div>
-  );
+                        <button onClick={() => toggleFavorite(fav)}>
+                            Ta bort från favoriter
+                        </button>
+                    </div>
+                ))}
+            </section>
+        </>
+    );
 }
 
 export default MyCollection;
