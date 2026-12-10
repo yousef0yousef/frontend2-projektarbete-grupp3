@@ -1,5 +1,5 @@
 import {  NavLink, Outlet } from "react-router-dom"
-import style from "./layout.module.css"
+import style from "./Layout.module.css"
 function Layout () {
 
     return (
@@ -16,7 +16,7 @@ function Layout () {
         </main>
         <footer className={style.footer}>
             <div className={style.footer_description}>
-                <h2>Urforska Oceanien</h2>
+                <h2>Utforska Oceanien</h2>
                 <p>Upptäck länderna i Oceanien, utforska deras information och spara dina favoriter.</p>
             </div>
         <div className={style.footer_links}>    
