@@ -29,7 +29,6 @@
     background-color: var(--accent-primary);
     color: var(--accent-soft);
 }
-.btn:hover {
+.btn:hover, .btn:focus {
     background-color: var(--accent-hover);
 }
-/* RADIUS IMAS VAR */
