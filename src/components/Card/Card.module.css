@@ -28,6 +28,7 @@
     border: 1px black solid;
     background-color: var(--accent-primary);
     color: var(--accent-soft);
+    transition: background-color 0.5s;
 }
 .btn:hover, .btn:focus {
     background-color: var(--accent-hover);
