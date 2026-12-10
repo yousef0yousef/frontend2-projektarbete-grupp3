@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-
+import style from "./Home.module.css"
 import Card from "../../components/Card/Card"
 function Home () {
 const [countries, setCountries] = useState(null)
@@ -33,8 +33,8 @@ const [error, setError] = useState(false)
     
     return (
         <>
-        <h1 style={{textAlign: "center"}}>Välkommen till (webbsidans namn) </h1>
-        <section>
+        <h1 className={style.title}>Välkommen till Oceania Atlas </h1>
+        <section className={style.card_container}>
         {countries.map(item => (
             <Card key={item.alpha3Code} name={item.name} flag={item.flags.png} alphaCode={item.alpha3Code} />
             ))}
