@@ -25,10 +25,11 @@
     width: 80%;
     padding: 0.3rem 0;
     border-radius: var(--radius-sm);
-    border: 1px black solid;
+    border: none;
     background-color: var(--accent-primary);
     color: var(--accent-soft);
     transition: background-color 0.5s;
+    cursor: pointer;
 }
 .btn:hover, .btn:focus {
     background-color: var(--accent-hover);
