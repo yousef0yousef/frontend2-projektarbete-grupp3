@@ -1,0 +1,35 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-secondary);
+    border: 2px var(--border-color) solid;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+
+}
+.card:hover {
+    background-color: var(--bg-hover);
+    box-shadow: var(--shadow-md);
+}
+.name {
+    padding: 0.5rem 0;
+}
+.btn_link {  
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.btn {
+    width: 80%;
+    padding: 0.3rem 0;
+    border-radius: var(--radius-sm);
+    border: 1px black solid;
+    background-color: var(--accent-primary);
+    color: var(--accent-soft);
+}
+.btn:hover {
+    background-color: var(--accent-hover);
+}
+/* RADIUS IMAS VAR */
