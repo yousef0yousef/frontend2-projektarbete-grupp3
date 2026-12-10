@@ -1,0 +1,14 @@
+Närvarande: Bojan, Yousef, Elliot
+
+Standup ledare: Bojan
+
+Standup slutsats:
+
+Bojan ska skapa knapp per varje Card, skicka bara namn, flagga och alpha3Code som props istället för hela API:et och designa hemsidan under Sprint 1
+
+Yousef jobbar på Favorit context och sök webbsidan
+
+Elliot väntar på favorit context flr att kunna börja jobba på sin del
+
+Samtal tid: 15min 15sek
+
