@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useFavorites } from "../../components/FavoritesContext";
+import { useFavorites } from "../../context/FavoritesContext";
 
 function Countries() {
   const { alpha3Code } = useParams();
@@ -11,7 +11,7 @@ function Countries() {
   const [error, setError] = useState(false);
 
   const navigate = useNavigate();
-  const { favorites, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   useEffect(() => {
     async function getCountryData() {
@@ -67,10 +67,7 @@ function Countries() {
       <p>Befolkning: {country.population}</p>
 
       <button onClick={() => toggleFavorite(country)}>
-        {favorites.some(
-          (favorite) =>
-            favorite.alpha2Code === country.alpha2Code
-        )
+        {isFavorite(country.alpha3Code)
           ? "Ta bort från favoriter"
           : "Lägg till i favoriter"}
       </button>

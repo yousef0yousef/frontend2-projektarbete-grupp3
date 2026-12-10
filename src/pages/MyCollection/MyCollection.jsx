@@ -1,5 +1,5 @@
 
-import { useFavorites } from "../../components/FavoritesContext";
+import { useFavorites } from "../../context/FavoritesContext";
 
 function MyCollection() {
   const { favorites, toggleFavorite } = useFavorites();

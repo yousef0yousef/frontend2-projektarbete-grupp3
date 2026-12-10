@@ -1,6 +1,6 @@
 
 import { NavLink, Outlet } from "react-router-dom";
-import { useFavorites } from "../FavoritesContext";
+import { useFavorites } from "../../context/FavoritesContext";
 
 function Layout() {
   const { favorites } = useFavorites();
