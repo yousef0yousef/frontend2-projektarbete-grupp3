@@ -1,10 +1,35 @@
-import {useContext  } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { FavoritesContext } from "../../context/FavoritesContext";
 import Card from "../../components/Card/Card";
 
 function MyCollection() {
     const { favorites } = useContext(FavoritesContext);
+
+    const [note, setNote] = useState("");
+    const [rating, setRating] = useState("");
+    const [selectedCountry, setSelectedCountry] = useState("");
+    const [notes, setNotes] = useState([]);
+
+    function handleSubmit(e) {
+        e.preventDefault();
+
+        const country = favorites.find((fav) => fav.alpha3Code === selectedCountry);
+
+        setNotes([
+            ...notes,
+            {
+                id: Date.now(),
+                countryName: country?.name,
+                rating: rating,
+                text: note,
+            },
+        ]);
+
+        setNote("");
+        setRating("");
+        setSelectedCountry("");
+    }
 
     if (favorites.length === 0) {
         return (
@@ -16,9 +41,9 @@ function MyCollection() {
         )
     }
 
-    return(
-    <>
-        <h1>Min samling</h1>
+    return (
+        <>
+            <h1>Min samling</h1>
             <section>
                 {favorites.map((fav) => (
                     <Card
@@ -29,6 +54,65 @@ function MyCollection() {
                     />
                 ))}
             </section>
-    </>)
+
+            <h2>Skriv en anteckning</h2>
+            <form onSubmit={handleSubmit}>
+                <div>
+                    <label htmlFor="country">Land</label>
+                    <select
+                        id="country"
+                        value={selectedCountry}
+                        onChange={(e) => setSelectedCountry(e.target.value)}
+                    >
+                        <option value="">Välj land</option>
+                        {favorites.map((fav) => (
+                            <option key={fav.alpha3Code} value={fav.alpha3Code}>
+                                {fav.name}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                <div>
+                    <label htmlFor="rating">Betyg</label>
+                    <select
+                        id="rating"
+                        value={rating}
+                        onChange={(e) => setRating(e.target.value)}
+                    >
+                        <option value="">Välj betyg</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label htmlFor="note">Anteckning</label>
+                    <textarea
+                        id="note"
+                        value={note}
+                        onChange={(e) => setNote(e.target.value)}
+                    />
+                </div>
+
+                <button type="submit">Spara anteckning</button>
+            </form>
+
+            {notes.length > 0 && (
+                <section>
+                    <h2>Mina anteckningar</h2>
+                    {notes.map((item) => (
+                        <article key={item.id}>
+                            <h3>{item.countryName}</h3>
+                            <p>Betyg: {item.rating}/5</p>
+                            <p>{item.text}</p>
+                        </article>
+                    ))}
+                </section>
+            )}
+        </>)
 }
 export default MyCollection
