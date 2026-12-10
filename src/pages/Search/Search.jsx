@@ -20,17 +20,17 @@ function Search() {
                 }
                 const data = await response.json();
                 setAllCountries(data);
-                setLoading(false);
             } catch {
                 setError("Något gick fel vid hämtning av länder.");
-                setLoading(true);
+            } finally {
+                setLoading(false);
             }
         }
         fetchData();
     }, []);
 
     // Funktionen för att söka efter ett land
-    async function searchContry(e) {
+    async function searchCountry(e) {
         e.preventDefault();
         // Texten för sökningen i gemener
         const searchTerm = query.trim().toLowerCase();
@@ -62,7 +62,7 @@ function Search() {
         <>
             <div className={style.container}>
                 <h1>Sök</h1>
-                <form onSubmit={searchContry} className={style.form}>
+                <form onSubmit={searchCountry} className={style.form}>
                     <input type="text" className={style.input} placeholder="Sök efter..."
                         value={query} onChange={(e) => setQuery(e.target.value)} />
                     <button type="submit" className={style.button}>Sök</button>
