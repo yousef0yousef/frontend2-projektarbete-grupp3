@@ -102,7 +102,7 @@ function Search() {
             <div className={style.container}>
                 <h1>Sök</h1>
                 <form onSubmit={searchCountry} className={style.form}>
-                    <input type="text" className={style.input} placeholder="Sök efter..."
+                    <input type="text" id="search-input" name="search" className={style.input} placeholder="Sök efter..."
                         value={query} onChange={(e) => setQuery(e.target.value)} />
                     <button type="submit" className={style.button}>Sök</button>
                 </form>
@@ -114,7 +114,7 @@ function Search() {
                             <div className={style.recentList}>
                                 {
                                     recentSearches.map((word) => (
-                                        <button key={word} className={style.recentBtn} onClick={() => handleRecentClick(word)}>
+                                        <button key={word} type="button" className={style.recentBtn} onClick={() => handleRecentClick(word)}>
                                             {word}
                                         </button>
                                     ))
@@ -124,7 +124,7 @@ function Search() {
                     )
                 }
 
-                {loading && <p className={style.status}>Laddar...</p>}
+                {loading && <p className={style.loading}>Laddar...</p>}
                 {error && <p className={style.error}>{error}</p>}
 
                 <div className={style.grid}>

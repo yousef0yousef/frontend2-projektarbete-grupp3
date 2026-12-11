@@ -41,9 +41,12 @@
     background-color: var(--accent-hover);
 }
 
-.status {
-    color: var(--text-secondary);
+.loading {
+    background-color: var(--loading-bg);
+    color: var(--loading-text);
     margin-bottom: 1rem;
+    padding: .4rem;
+    border-radius: .4rem;
 }
 
 .error {
