@@ -10,9 +10,27 @@ function MyCollection() {
     const [rating, setRating] = useState("");
     const [selectedCountry, setSelectedCountry] = useState("");
     const [notes, setNotes] = useState([]);
+    const [errors, setErrors] = useState({});
 
     function handleSubmit(e) {
         e.preventDefault();
+
+        const newErrors = {};
+
+        if (selectedCountry === "") {
+            newErrors.selectedCountry = "Du måste välja ett land";
+        }
+        if (rating === "") {
+            newErrors.rating = "Du måste välja ett betyg";
+        }
+        if (note.trim() === "") {
+            newErrors.note = "Du måste skriva en anteckning";
+        }
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
+        }
 
         const country = favorites.find((fav) => fav.alpha3Code === selectedCountry);
 
@@ -29,6 +47,7 @@ function MyCollection() {
         setNote("");
         setRating("");
         setSelectedCountry("");
+        setErrors({});
     }
 
     if (favorites.length === 0) {
@@ -38,7 +57,7 @@ function MyCollection() {
                 <p>Du har inga favoriter än</p>
                 <Link to="/">Gå till Hem</Link>
             </>
-        )
+        );
     }
 
     return (
@@ -71,6 +90,7 @@ function MyCollection() {
                             </option>
                         ))}
                     </select>
+                    {errors.selectedCountry && <p role="alert">{errors.selectedCountry}</p>}
                 </div>
 
                 <div>
@@ -87,6 +107,7 @@ function MyCollection() {
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select>
+                    {errors.rating && <p role="alert">{errors.rating}</p>}
                 </div>
 
                 <div>
@@ -96,6 +117,7 @@ function MyCollection() {
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
                     />
+                    {errors.note && <p role="alert">{errors.note}</p>}
                 </div>
 
                 <button type="submit">Spara anteckning</button>
@@ -113,6 +135,6 @@ function MyCollection() {
                     ))}
                 </section>
             )}
-        </>)
+        </>);
 }
 export default MyCollection
