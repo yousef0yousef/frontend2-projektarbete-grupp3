@@ -9,6 +9,15 @@ function Search() {
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [recentSearches, setRecentSearches] = useState([]);
+
+    // Hämta de senaste sparade sökorden från localstorage och lägg in dem i array recentSearches
+    useEffect(() => {
+        const saved = localStorage.getItem("recentSavedSearches");
+        if (saved) {
+            setRecentSearches(JSON.parse(saved));
+        }
+    }, []);
 
     // Hämta alla länder i Oceanien
     useEffect(() => {
@@ -29,10 +38,28 @@ function Search() {
         fetchData();
     }, []);
 
+    // Spara de senaste sökorden
+    function saveSearch(word) {
+        const list = [word];
+
+        for (let i = 0; i < recentSearches.length; i++) {
+            const oldWord = recentSearches[i];
+            if (oldWord.toLowerCase() !== word.toLowerCase()) {
+                list.push(oldWord);
+            }
+            if (list.length === 5) {
+                break;
+            }
+        }
+
+        setRecentSearches(list);
+        localStorage.setItem("recentSavedSearches", JSON.stringify(list));
+    }
+
     // Funktionen för att söka efter ett land
     async function searchCountry(e) {
         e.preventDefault();
-        // Texten för sökningen i gemener
+
         const searchTerm = query.trim().toLowerCase();
 
         // Om det inte finns någon skriftlig text i sökningen
@@ -56,6 +83,18 @@ function Search() {
 
         setError("")
         setResults(filtered);
+        saveSearch(query.trim());
+    }
+
+    function handleRecentClick(word) {
+        setQuery(word);
+        const searchTerm = word.trim().toLowerCase();
+        const filtered = allCountries.filter((country) =>
+            country.name.toLowerCase().includes(searchTerm)
+        );
+        setError("");
+        setResults(filtered);
+        saveSearch(word);
     }
 
     return (
@@ -67,6 +106,23 @@ function Search() {
                         value={query} onChange={(e) => setQuery(e.target.value)} />
                     <button type="submit" className={style.button}>Sök</button>
                 </form>
+
+                {
+                    recentSearches.length > 0 && (
+                        <div className={style.recent}>
+                            <p className={style.recentTitle}>Senaste sökningar:</p>
+                            <div className={style.recentList}>
+                                {
+                                    recentSearches.map((word) => (
+                                        <button key={word} className={style.recentBtn} onClick={() => handleRecentClick(word)}>
+                                            {word}
+                                        </button>
+                                    ))
+                                }
+                            </div>
+                        </div>
+                    )
+                }
 
                 {loading && <p className={style.status}>Laddar...</p>}
                 {error && <p className={style.error}>{error}</p>}
