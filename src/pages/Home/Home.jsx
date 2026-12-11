@@ -12,7 +12,7 @@ const [error, setError] = useState(false)
             try {
             const res = await fetch("https://countries.dev/region/oceania");
             
-            if(!res.ok) {throw new Error("Failed to fetch data")}
+            if(!res.ok) {throw new Error("Något gick fel vid hämtning av länder.")}
             
             const data = await res.json();
             setCountries(data);
@@ -26,9 +26,9 @@ const [error, setError] = useState(false)
         }, []
     )
 
-    if (loading) {return <p>Laddar...</p> }
+    if (loading) {return <p className={style.loading}>Laddar...</p> }
 
-    if (error) {return <p>{error}</p>}
+    if (error) {return <p className={style.error}>{error}</p>}
     
     
     return (
