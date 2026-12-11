@@ -22,21 +22,24 @@
 .name {
     padding: 0.5rem 0;
 }
-.btn_link {  
-    width: 100%;
+.link {  
+    width: 80%;
     text-align: center;
     margin-bottom: 1rem;
-}
-.btn {
-    width: 80%;
-    padding: 0.3rem 0;
-    border-radius: var(--radius-sm);
-    border: none;
     background-color: var(--accent-primary);
     color: var(--text-inverse);
     transition: background-color 0.5s;
     cursor: pointer;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    border-radius: var(--radius-sm);
+    
 }
-.btn:hover, .btn:focus {
+
+.link:hover, .link:focus {
     background-color: var(--accent-hover);
+}
+.link:focus {
+    outline: 3px black solid;
+    border: 2px var(--border-color) solid;
 }
