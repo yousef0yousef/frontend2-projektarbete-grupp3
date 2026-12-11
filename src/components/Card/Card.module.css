@@ -35,9 +35,7 @@
     border-radius: var(--radius-sm);
     
 }
-.btn {
-    border: none;
-}
+
 .link:hover, .link:focus {
     background-color: var(--accent-hover);
 }
