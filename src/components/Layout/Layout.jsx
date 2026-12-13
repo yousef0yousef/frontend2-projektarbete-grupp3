@@ -1,14 +1,30 @@
 import {  NavLink, Outlet } from "react-router-dom"
 import style from "./Layout.module.css"
+import Theme from "../Theme/Theme"
 function Layout () {
+
 
     return (
         <>
         <header className={style.header}>
             <nav className={style.navbar}>
-                <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/">Hem</NavLink>
-                <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)}  to="/sok">Sök</NavLink>
-                <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling</NavLink>
+                <ul className={style.link_list}>
+
+                <li className={style.link_item}>
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/">Hem</NavLink>
+                </li>
+                <li className={style.link_item}>
+                    
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)}  to="/sok">Sök</NavLink>
+                </li>
+                <li className={style.link_item}>
+                    
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling</NavLink>
+                </li>
+                </ul>
+                <button className={style.theme} >
+                <Theme />
+                </button>
             </nav>
         </header>
         <main className={style.main}>
