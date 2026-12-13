@@ -1,3 +1,4 @@
+
 import { NavLink, Outlet } from "react-router-dom";
 import { useFavorites } from "../../context/FavoritesContext";
 import style from "./Layout.module.css";
@@ -31,7 +32,7 @@ function Layout() {
                         className={({ isActive }) =>
                             isActive ? `${style.link} ${style.active}` : style.link
                         }
-                        to="/min-samling"
+                        to="/samling"
                     >
                         Min Samling ({favorites.length})
                     </NavLink>
@@ -43,7 +44,25 @@ function Layout() {
             </main>
 
             <footer className={style.footer}>
-                <p>&copy; 2026</p>
+                <div className={style.footer_description}>
+                    <h2>Utforska Oceanien</h2>
+                    <p>
+                        Upptäck länderna i Oceanien, utforska deras information
+                        och spara dina favoriter.
+                    </p>
+                </div>
+
+                <div className={style.footer_links}>
+                    <NavLink className={style.link} to="/">Hem</NavLink>
+                    <NavLink className={style.link} to="/sok">Sök</NavLink>
+                    <NavLink className={style.link} to="/samling">
+                        Min Samling
+                    </NavLink>
+                </div>
+
+                <div className={style.footer_end}>
+                    <p>&copy; 2026</p>
+                </div>
             </footer>
         </>
     );

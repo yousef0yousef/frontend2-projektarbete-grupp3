@@ -16,7 +16,7 @@ function App() {
         <Route index element={<Home />} />
         <Route path='/land/:alpha3Code' element={<Countries />} />
         <Route path='/sok' element={<Search />} />
-        <Route path='/min-samling' element={<MyCollection />} />
+        <Route path='/samling' element={<MyCollection />} />
         <Route path='*' element={<NotFound />} />
       </Route>
     </Routes>
