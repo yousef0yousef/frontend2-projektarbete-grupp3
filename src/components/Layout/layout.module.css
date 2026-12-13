@@ -26,6 +26,7 @@
 .main {
     background-color: var(--bg-primary);
     color: var(--text-primary);
+    flex: 1;
 }
 .footer {
     background-color: var(--accent-primary);

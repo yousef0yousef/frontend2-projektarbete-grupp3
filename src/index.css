@@ -3,6 +3,11 @@
     padding: 0;
     margin: 0;
 }
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 :root {
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
@@ -32,6 +37,8 @@
 
   --error-bg: #fee2e2;
   --error-text: #b91c1c;
+  --loading-bg: #fef3c7;
+  --loading-text: #b45309;
   --success-bg: #dcfce7;
   --success-text: #15803d;
 

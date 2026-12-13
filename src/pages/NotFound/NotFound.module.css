@@ -1,0 +1,11 @@
+.title {
+    display: flex;
+    justify-self: center;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-sm);
+    margin: 1.5rem 1rem;
+    max-width: 80vw;
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    
+}
