@@ -22,9 +22,8 @@ function Layout () {
                     <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling</NavLink>
                 </li>
                 </ul>
-                <button className={style.theme} >
                 <Theme />
-                </button>
+                
             </nav>
         </header>
         <main className={style.main}>
