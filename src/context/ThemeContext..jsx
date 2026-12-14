@@ -9,7 +9,7 @@ const darkIcon = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
 
 const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("theme")
-    return saved ? JSON.parse(saved) : "light"
+    return saved ? saved : "light"
 })
 useEffect (
     () => {
@@ -23,8 +23,9 @@ useEffect (
     }
 
     return (
-        <ThemeContext.Provider value={{lightIcon, darkIcon, theme, toggleTheme}}>
+        <ThemeContext.Provider value={{ lightIcon, darkIcon, theme, toggleTheme }}>
             {children}
         </ThemeContext.Provider>
     )
 }
+export default ThemeProvider
