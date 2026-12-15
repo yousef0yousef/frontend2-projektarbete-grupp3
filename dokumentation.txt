@@ -12,3 +12,20 @@ Elliot väntar på favorit context flr att kunna börja jobba på sin del
 
 Samtal tid: 15min 15sek
 
+-------------------------------
+
+Datum och tid: Tisdag 15 december 2026, kl. 11:00
+Närvarande: Yousef, Elliot och Bojan (Sam kunde inte delta på grund av resa).
+
+Standup:
+Bojan är helt klar med sin del och har mergat allt till main.
+Yousef är helt klar med sin del och har mergat till main, väntar bara på att favoritknappen från Roll 2 kommer in i kortet.
+Elliot har bara ett kort kvar i Trello som gäller att ta bort favoriter på sin sida, sedan är han också klar.
+Sam saknades på mötet och vi väntar på hans nya PR för Roll 2 så att vi kan merga in detaljvyn och favoriterna.
+
+Sprint 1 Retro:
+Det som fungerade bra var att vi fick upp grundstrukturen snabbt, höll oss till bra Github flow med pull requests och hjälpte varandra med kodgranskning.
+Det som kan bli bättre är att få in alla PRs i main lite tidigare så att inte andras delar behöver vänta.
+Inför Sprint 2 fokuserar vi på att merga in de sista delarna, testa hela appen tillsammans och göra klart README och förberedelserna inför redovisningen.
+
+Samtal tid: 15min 3sek
