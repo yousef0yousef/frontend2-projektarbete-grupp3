@@ -1,11 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useFavorites } from "../../context/FavoritesContext";
 
 function Countries() {
   const { alpha3Code } = useParams();
-
   const [country, setCountry] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -14,41 +12,27 @@ function Countries() {
   const { isFavorite, toggleFavorite } = useFavorites();
 
   useEffect(() => {
-    async function getCountryData() {
-      try {
-        const res = await fetch(
-          `https://countries.dev/alpha/${alpha3Code}`
-        );
+      async function getCountryData () {
+            try {
+                const res = await fetch(`https://countries.dev/alpha/${alpha3Code}`)
 
-        if (!res.ok) {
-          throw new Error("Kunde inte hämta landets information");
+                 if(!res.ok) {throw new Error("Kunde inte fetcha landets information")}
+
+            const data = await res.json();
+            setCountry(data);
         }
+        catch (error) {setError(error.message)}
 
-        const data = await res.json();
-        setCountry(data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
+        finally {setLoading(false)}
     }
-
     getCountryData();
   }, [alpha3Code]);
 
-  if (loading) {
-    return <p>Laddar...</p>;
-  }
+    if (loading) {return <p>Laddar...</p> }
 
-  if (error) {
-    return <p>{error}</p>;
-  }
+    if (error) {return <p>{error}</p>}
 
-  if (!country) {
-    return <p>Landet kunde inte hittas.</p>;
-  }
-
-  return (
+    return (
     <>
       <button onClick={() => navigate(-1)}>
         Tillbaka
