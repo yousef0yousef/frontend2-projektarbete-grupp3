@@ -34,17 +34,11 @@ function Countries() {
 
     return (
     <>
-      <button onClick={() => navigate(-1)}>
-        Tillbaka
-      </button>
+      <button onClick={() => navigate(-1)}> Tillbaka </button>
 
       <h1>{country.name}</h1>
 
-      <img
-        src={country.flags?.png}
-        alt={`Flagga för ${country.name}`}
-        width="200"
-      />
+      <img src={country.flags?.png} alt={`Flagga för ${country.name}`} width="200" />
 
       <p>Huvudstad: {country.capital}</p>
       <p>Region: {country.region}</p>
