@@ -1,38 +1,56 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom"
+import { useContext, useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { FavoritesContext } from "../../context/FavoritesContext";
 
-function Countries () {
-const { alpha3Code } = useParams();
-const [country , setCountry] = useState(null)
-const [loading, setLoading] = useState(true)
-const [error, setError] = useState(false)
+function Countries() {
+  const { alpha3Code } = useParams();
+  const [country, setCountry] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-useEffect(
-    () => {
-        async function getCountryData () {
+  const navigate = useNavigate();
+  const { isFavorite, addFavorite } = useContext(FavoritesContext);
+
+  useEffect(() => {
+      async function getCountryData () {
             try {
                 const res = await fetch(`https://countries.dev/alpha/${alpha3Code}`)
 
                  if(!res.ok) {throw new Error("Kunde inte fetcha landets information")}
-            
+
             const data = await res.json();
             setCountry(data);
         }
         catch (error) {setError(error.message)}
 
         finally {setLoading(false)}
-        }
-        getCountryData();
-    }, [alpha3Code]
-)
+    }
+    getCountryData();
+  }, [alpha3Code]);
+
     if (loading) {return <p>Laddar...</p> }
 
     if (error) {return <p>{error}</p>}
-    
 
-    return(
+    return (
     <>
-    <h1>{country.name}</h1>
-    </>)
+      <button onClick={() => navigate(-1)}> Tillbaka </button>
+
+      <h1>{country.name}</h1>
+
+      <img src={country.flags?.png} alt={`Flagga för ${country.name}`} width="200" />
+
+      <p>Huvudstad: {country.capital}</p>
+      <p>Region: {country.region}</p>
+      <p>Befolkning: {country.population}</p>
+
+      <button onClick={() => addFavorite(country)}>
+        {isFavorite(country.alpha3Code)
+          ? "Ta bort från favoriter"
+          : "Lägg till i favoriter"}
+      </button>
+    </>
+  );
 }
-export default Countries
+
+export default Countries;

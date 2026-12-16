@@ -43,3 +43,7 @@
     outline: 3px black solid;
     border: 2px var(--border-color) solid;
 }
+.favorite_btn {
+    background-color: transparent;
+    border: none;
+}

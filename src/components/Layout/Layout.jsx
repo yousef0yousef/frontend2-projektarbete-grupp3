@@ -1,14 +1,17 @@
-import {  NavLink, Outlet } from "react-router-dom"
-import style from "./Layout.module.css"
-import Theme from "../Theme/Theme"
-function Layout () {
+import { NavLink, Outlet } from "react-router-dom";
+import style from "./Layout.module.css";
+import { useFavorites } from "../../context/FavoritesContext";
+import Theme from "../Theme/Theme";
+
+function Layout() {
+    const { favorites } = useFavorites();
 
 
     return (
         <>
-        <header className={style.header}>
-            <nav className={style.navbar}>
-                <ul className={style.link_list}>
+            <header className={style.header}>
+                <nav className={style.navbar}>
+                    <ul className={style.link_list}>
 
                 <li className={style.link_item}>
                     <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/">Hem</NavLink>
@@ -19,14 +22,14 @@ function Layout () {
                 </li>
                 <li className={style.link_item}>
                     
-                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling</NavLink>
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling ({favorites.length})</NavLink>
                 </li>
                 </ul>
                 <Theme />
-                
-            </nav>
-        </header>
-        <main className={style.main}>
+                    
+                </nav>
+            </header>
+            <main className={style.main}>
             <Outlet />
         </main>
         <footer className={style.footer}>
@@ -42,9 +45,10 @@ function Layout () {
 
         <div className={style.footer_end}>
             <p>&copy; 2026</p>
-            
+
         </div></footer>
         </>
-    )
+    );
 }
-export default Layout
+
+export default Layout;
