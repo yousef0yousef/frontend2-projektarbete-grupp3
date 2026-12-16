@@ -9,16 +9,21 @@ import Search from './pages/Search/Search'
 import MyCollection from './pages/MyCollection/MyCollection'
 
 function App() {
+  
   return (
-    <Routes>
-      <Route path='/' element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path='/land/:alpha3Code' element={<Countries />} />
-        <Route path='/sok' element={<Search />} />
-        <Route path='/samling' element={<MyCollection />} />
-        <Route path='*' element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <FavoritesProvider>
+        <Routes>
+          <Route path='/' element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path='/land/:alpha3Code' element={<Countries />} />
+            <Route path='/sok' element={<Search />} />
+            <Route path='/samling' element={<MyCollection />} />
+            <Route path='*' element={<NotFound />} />
+          </Route>
+        </Routes>
+      </FavoritesProvider>
+    </>
   );
 }
 
