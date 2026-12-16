@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import style from "./Card.module.css";
-import { useFavorites } from "../../context/FavoritesContext";
+import { FavoritesContext, useFavorites } from "../../context/FavoritesContext";
+import { useContext } from "react";
 
 function Card({ name, flag, alphaCode }) {
-    const { toggleFavorite, isFavorite } = useFavorites();
+    const { toggleFavorite, isFavorite,  } = useFavorites();
+    const { addFavorite } = useContext(FavoritesContext)
 
     const favorite = isFavorite(alphaCode);
 
@@ -25,7 +27,7 @@ function Card({ name, flag, alphaCode }) {
             </Link>
             <button
                 type="button"
-                onClick={() => toggleFavorite(country)}
+                onClick={() => addFavorite(country)}
             >
                 {favorite
                     ? "Ta bort från favoriter"

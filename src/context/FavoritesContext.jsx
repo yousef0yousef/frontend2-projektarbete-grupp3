@@ -32,9 +32,9 @@ function FavoritesProvider({ children }) {
     function addFavorite(country) {
         // Värdet på favorites hämtas och används som föregående värde prev.
         setFavorites((prev) => {
-            // Kontrollerar om landet redan finns i favoriter.
+            // Kontrollerar om landet redan finns i favoriter. Om ja ta bort den
             if (prev.some((item) => isSameCountry(item, country))) {
-                return prev;
+                return prev.filter((item) => !isSameCountry(item, country));
             }
 
             // Lägger till det nya landet i favorites.
