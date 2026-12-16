@@ -1,9 +1,7 @@
-
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { FavoritesContext } from "../../context/FavoritesContext";
 import Card from "../../components/Card/Card";
-import style from "./MyCollection.module.css";
 
 function MyCollection() {
     const { favorites } = useContext(FavoritesContext);
@@ -22,11 +20,9 @@ function MyCollection() {
         if (selectedCountry === "") {
             newErrors.selectedCountry = "Du måste välja ett land";
         }
-
         if (rating === "") {
             newErrors.rating = "Du måste välja ett betyg";
         }
-
         if (note.trim() === "") {
             newErrors.note = "Du måste skriva en anteckning";
         }
@@ -36,9 +32,7 @@ function MyCollection() {
             return;
         }
 
-        const country = favorites.find(
-            (fav) => fav.alpha3Code === selectedCountry
-        );
+        const country = favorites.find((fav) => fav.alpha3Code === selectedCountry);
 
         setNotes([
             ...notes,
@@ -58,35 +52,29 @@ function MyCollection() {
 
     if (favorites.length === 0) {
         return (
-            <div className={style.empty}>
+            <>
                 <h1>Min samling</h1>
-                <p>Du har inga favoriter än.</p>
+                <p>Du har inga favoriter än</p>
                 <Link to="/">Gå till Hem</Link>
-            </div>
+            </>
         );
     }
 
     return (
-        <div className={style.container}>
+        <>
             <h1>Min samling</h1>
-
-            <section className={style.collection}>
+            <section>
                 {favorites.map((fav) => (
-                    <div
-                        className={style.favorite}
+                    <Card
                         key={fav.alpha3Code}
-                    >
-                        <Card
-                            name={fav.name}
-                            flag={fav.flags?.png}
-                            alphaCode={fav.alpha3Code}
-                        />
-                    </div>
+                        name={fav.name}
+                        flag={fav.flag ?? fav.flags?.png}
+                        alphaCode={fav.alpha3Code}
+                    />
                 ))}
             </section>
 
             <h2>Skriv en anteckning</h2>
-
             <form onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="country">Land</label>
@@ -97,17 +85,12 @@ function MyCollection() {
                     >
                         <option value="">Välj land</option>
                         {favorites.map((fav) => (
-                            <option
-                                key={fav.alpha3Code}
-                                value={fav.alpha3Code}
-                            >
+                            <option key={fav.alpha3Code} value={fav.alpha3Code}>
                                 {fav.name}
                             </option>
                         ))}
                     </select>
-                    {errors.selectedCountry && (
-                        <p role="alert">{errors.selectedCountry}</p>
-                    )}
+                    {errors.selectedCountry && <p role="alert">{errors.selectedCountry}</p>}
                 </div>
 
                 <div>
@@ -124,9 +107,7 @@ function MyCollection() {
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select>
-                    {errors.rating && (
-                        <p role="alert">{errors.rating}</p>
-                    )}
+                    {errors.rating && <p role="alert">{errors.rating}</p>}
                 </div>
 
                 <div>
@@ -136,9 +117,7 @@ function MyCollection() {
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
                     />
-                    {errors.note && (
-                        <p role="alert">{errors.note}</p>
-                    )}
+                    {errors.note && <p role="alert">{errors.note}</p>}
                 </div>
 
                 <button type="submit">Spara anteckning</button>
@@ -156,8 +135,6 @@ function MyCollection() {
                     ))}
                 </section>
             )}
-        </div>
-    );
+        </>);
 }
-
-export default MyCollection;
+export default MyCollection
