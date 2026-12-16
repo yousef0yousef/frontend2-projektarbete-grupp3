@@ -1,7 +1,6 @@
-
 import { Link } from "react-router-dom";
-import { useFavorites } from "../../context/FavoritesContext";
 import style from "./Card.module.css";
+import { useFavorites } from "../../context/FavoritesContext";
 
 function Card({ name, flag, alphaCode }) {
     const { toggleFavorite, isFavorite } = useFavorites();
