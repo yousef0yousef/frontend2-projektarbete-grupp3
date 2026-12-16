@@ -9,7 +9,7 @@ import Search from './pages/Search/Search'
 import MyCollection from './pages/MyCollection/MyCollection'
 
 function App() {
-  
+
   return (
     <>
       <FavoritesProvider>
@@ -24,7 +24,7 @@ function App() {
         </Routes>
       </FavoritesProvider>
     </>
-  );
+  )
 }
 
-export default App;
+export default App
