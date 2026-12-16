@@ -45,12 +45,7 @@ function FavoritesProvider({ children }) {
     // Ta bort från favoriter.
     function removeFavorite(id) {
         // Skapar en ny array utan landet som har detta ID.
-        setFavorites((prev) =>
-            prev.filter(
-                (item) =>
-                    item.alpha2Code !== id && item.alpha3Code !== id
-            )
-        );
+       setFavorites((prev) => prev.filter((item) => item.alpha3Code !== id));
     }
 
     // Finns i favoriter?
