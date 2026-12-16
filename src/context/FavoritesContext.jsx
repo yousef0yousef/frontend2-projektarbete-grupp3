@@ -42,21 +42,13 @@ function FavoritesProvider({ children }) {
         });
     }
 
+    ////////////// KAN RADERAS; BÅDA FUNKTOINER KÖRS I addFavorite #######################
+
     // Ta bort från favoriter.
     function removeFavorite(id) {
         // Skapar en ny array utan landet som har detta ID.
        setFavorites((prev) => prev.filter((item) => item.alpha3Code !== id));
     }
-
-    // Finns i favoriter?
-    function isFavorite(id) {
-        // Kontrollerar om landets alpha2Code eller alpha3Code är samma som id.
-        return favorites.some(
-            (item) =>
-                item.alpha2Code === id || item.alpha3Code === id
-        );
-    }
-
     // Lägger till eller tar bort ett land beroende på om det redan är favorit.
     function toggleFavorite(country) {
         setFavorites((prev) => {
@@ -71,6 +63,16 @@ function FavoritesProvider({ children }) {
             return [...prev, country];
         });
     }
+/////////////////////// STOP RADERING #############################
+    // Finns i favoriter?
+    function isFavorite(id) {
+        // Kontrollerar om landets alpha2Code eller alpha3Code är samma som id.
+        return favorites.some(
+            (item) =>
+                item.alpha2Code === id || item.alpha3Code === id
+        );
+    }
+
 
     return (
         // Skickar vidare alla barn som omsluts av FavoritesContext.
