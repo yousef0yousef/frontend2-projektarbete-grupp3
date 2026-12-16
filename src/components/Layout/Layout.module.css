@@ -5,10 +5,24 @@
 .navbar {
     display: flex;
     width: 100%;
-    justify-content: space-evenly;
+    justify-content: space-between;
     height: 100%;
     padding: 1rem 0;
 }
+.link_list {
+    display: flex;
+    width: 40%;
+    justify-content: space-between;
+    margin-left: 2rem;
+    gap: 2rem;
+    list-style: none;
+}
+.theme {
+    background-color: transparent;
+    border: none;
+    
+}
+
 .link {
     color: var(--nav-link-color);
     padding: 0.3rem;
