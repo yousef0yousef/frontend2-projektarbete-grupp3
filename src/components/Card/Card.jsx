@@ -34,5 +34,4 @@ function Card({ name, flag, alphaCode }) {
         </div>
     );
 }
-
-export default Card;
+export default Card
