@@ -10,11 +10,22 @@ function Layout() {
         <>
             <header className={style.header}>
                 <nav className={style.navbar}>
-                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/">Hem</NavLink>
-                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)}  to="/sok">Sök</NavLink>
+                    <ul className={style.link_list}>
 
-                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling ({favorites.length})
-                    </NavLink>
+                <li className={style.link_item}>
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/">Hem</NavLink>
+                </li>
+                <li className={style.link_item}>
+                    
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)}  to="/sok">Sök</NavLink>
+                </li>
+                <li className={style.link_item}>
+                    
+                    <NavLink className={({isActive}) => (isActive ? `${style.link} ${style.active}` : style.link)} to="/samling">Min Samling ({favorites.length})</NavLink>
+                </li>
+                </ul>
+                <Theme />
+                    
                 </nav>
             </header>
             <main className={style.main}>
