@@ -1,6 +1,4 @@
-
 import { createContext, useContext, useState, useEffect } from "react";
-
 // Skapar en context som gör att olika komponenter kan använda favoriterna.
 export const FavoritesContext = createContext();
 
@@ -9,14 +7,14 @@ function FavoritesProvider({ children }) {
     // Definiera variabeln favorites som har värdet av en tom array
     // och om det finns något i local storage så hämtar den det och lägger in det som värde.
     const [favorites, setFavorites] = useState(() => {
-        const saved = localStorage.getItem("favorites");
+        const saved = localStorage.getItem('favorites');
         return saved ? JSON.parse(saved) : [];
     });
 
-    // Körs första gången appen laddas och varje gång värdet på favorites ändras.
-    // Den lägger in värdet på favorites i local storage.
+    // Körs första gången appen laddas och varje gång värdet på favorites ändras
+    // den lägger in värdet på favorites i local storage.
     useEffect(() => {
-        localStorage.setItem("favorites", JSON.stringify(favorites));
+        localStorage.setItem('favorites', JSON.stringify(favorites));
     }, [favorites]);
 
     // Kontrollerar om två objekt tillhör samma land.
