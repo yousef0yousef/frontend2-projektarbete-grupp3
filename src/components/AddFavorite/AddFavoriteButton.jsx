@@ -1,6 +1,6 @@
 import { FavoritesContext} from "../../context/FavoritesContext";
 import { useContext } from "react";
-export default function AddFavorite ({name, flag, alphaCode}) {
+export default function AddFavoriteButton ({name, flag, alphaCode}) {
  const { addFavorite, isFavorite } = useContext(FavoritesContext)
 
     const favorite = isFavorite(alphaCode);

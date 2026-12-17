@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import style from "./Card.module.css";
+import AddFavoriteButton from "../AddFavorite/AddFavoriteButton";
 
-import AddFavorite from "../AddFavorite/AddFavorite";
 
 function Card({ name, flag, alphaCode }) {
    
@@ -14,7 +14,7 @@ function Card({ name, flag, alphaCode }) {
             <Link className={style.link} to={`/land/${alphaCode}`} >
             Visa mer
             </Link>
-            <AddFavorite name={name} flag={flag} alphaCode={alphaCode} />
+            <AddFavoriteButton name={name} flag={flag} alphaCode={alphaCode} />
         </div>
     );
 }
