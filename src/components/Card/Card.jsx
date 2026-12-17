@@ -1,20 +1,10 @@
 import { Link } from "react-router-dom";
 import style from "./Card.module.css";
-import { FavoritesContext} from "../../context/FavoritesContext";
-import { useContext } from "react";
+
+import AddFavorite from "../AddFavorite/AddFavorite";
 
 function Card({ name, flag, alphaCode }) {
-    const { addFavorite, isFavorite } = useContext(FavoritesContext)
-
-    const favorite = isFavorite(alphaCode);
-
-    const country = {
-        name: name,
-        alpha3Code: alphaCode,
-        flags: {
-            png: flag
-        }
-    };
+   
 
     return (
 
@@ -24,14 +14,7 @@ function Card({ name, flag, alphaCode }) {
             <Link className={style.link} to={`/land/${alphaCode}`} >
             Visa mer
             </Link>
-            <button
-                type="button"
-                onClick={() => addFavorite(country)}
-            >
-                {favorite
-                    ? "Ta bort från favoriter"
-                    : "Lägg till som favorit"}
-            </button>
+            <AddFavorite name={name} flag={flag} alphaCode={alphaCode} />
         </div>
     );
 }
