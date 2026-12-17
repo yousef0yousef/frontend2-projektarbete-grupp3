@@ -9,15 +9,16 @@ function Search() {
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [recentSearches, setRecentSearches] = useState([]);
 
     // Hämta de senaste sparade sökorden från localstorage och lägg in dem i array recentSearches
-    useEffect(() => {
-        const saved = localStorage.getItem("recentSavedSearches");
-        if (saved) {
-            setRecentSearches(JSON.parse(saved));
+    const [recentSearches, setRecentSearches] = useState(() => {
+        try {
+            const saved = localStorage.getItem("recentSavedSearches");
+            return saved ? JSON.parse(saved) : [];
+        } catch {
+            return [];
         }
-    }, []);
+    });
 
     // Hämta alla länder i Oceanien
     useEffect(() => {
@@ -57,7 +58,7 @@ function Search() {
     }
 
     // Funktionen för att söka efter ett land
-    async function searchCountry(e) {
+    function searchCountry(e) {
         e.preventDefault();
 
         const searchTerm = query.trim().toLowerCase();
