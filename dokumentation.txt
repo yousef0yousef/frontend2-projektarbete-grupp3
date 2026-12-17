@@ -29,3 +29,18 @@ Det som kan bli bättre är att få in alla PRs i main lite tidigare så att int
 Inför Sprint 2 fokuserar vi på att merga in de sista delarna, testa hela appen tillsammans och göra klart README och förberedelserna inför redovisningen.
 
 Samtal tid: 15min 3sek
+
+-------------------------------
+
+Datum och tid: Torsdag 17 december 2026, kl. 11:00
+Närvarande: Bojan, Yousef, Sam (kom efter 19 min) och Elliot (kom efter 42 min).
+
+Möte och planering:
+Vi gick igenom vad som återstår inför inlämningen och hjälpte varandra att reda ut begrepp och delar i projektet.
+Alla skapar en egen branch från main idag för att fixa sina kvarvarande ESLint varningar och göra klart stylingen på sina respektive sidor.
+Vi bestämde att bryta ut favoritknappen till en egen komponent så att den kan återanvändas både i Card och på detaljsidan (Roll 2).
+Elliot hade frågat Brandon om den extra ta bort knappen i Min samling och fick svar att den inte behövs. Han kommer därför att justera sin kod och pusha på nytt.
+När koden är klar och granskad inför merge flyttar vi alla färdiga kort till Done i Trello, och varje person uppdaterar README med vad de har gjort (G och VG krav) samt vilka källor som använts.
+Målet är att alla gör klart sin del idag så att allt är granskat, mergat och helt färdigt innan lektionen på tisdag.
+
+Samtal tid: 54 min (25 min möte, 15 min paus, 10 min möte)
