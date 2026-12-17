@@ -10,7 +10,7 @@ function Card({ name, flag, alphaCode }) {
             <Link className={style.link} to={`/land/${alphaCode}`} >
             Visa mer
             </Link>
-            <AddFavoriteButton name={name} flag={flag} alphaCode={alphaCode} />
+            <AddFavoriteButton name={name} flag={flag} alphaCode={alphaCode} className={style.test} />
         </div>
     );
 }
