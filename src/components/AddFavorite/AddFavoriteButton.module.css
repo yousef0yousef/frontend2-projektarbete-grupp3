@@ -1,8 +1,5 @@
-.empty_heart {
-    fill: transparent;
-    stroke: red;
-}
-.full_heart {
-fill: red;
-stroke: blue;
+button {
+    background-color: transparent;
+    border:none;
+    cursor: pointer;
 }

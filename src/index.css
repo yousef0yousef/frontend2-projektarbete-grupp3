@@ -44,10 +44,6 @@
 
   --radius-sm: 6px;
   --radius-md: 12px;
-
-  ---heart-stroke: #8E8E8E;
-  --full-heart: #FF3040; 
-  
 }
 
 [data-theme="dark"] {
