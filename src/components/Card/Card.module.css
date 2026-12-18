@@ -7,6 +7,7 @@
     border: 2px var(--border-color) solid;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
+    position: relative;
 
 }
 .card:hover {
