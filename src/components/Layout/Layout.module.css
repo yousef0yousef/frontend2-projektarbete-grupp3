@@ -24,18 +24,18 @@
 }
 
 .link {
-    color: var(--nav-link-color);
+    color: var(--link-color);
     padding: 0.3rem;
     border-radius: 10px;
 }
 .link:hover {
-    color: var(--nav-link-hover-color);
-    background-color: var(--nav-link-hover-bg);
+    color: var(--accent-hover);
+    background-color: var(--link-hover-bg);
     text-decoration: none;
 }
 .link.active{
-    color: var(--nav-link-active-color);
-    background-color: var(--nav-link-active-bg);
+    color: var(--accent-hover);
+    background-color: var(--link-hover-bg);
 }
 .main {
     background-color: var(--bg-primary);
@@ -44,6 +44,7 @@
 }
 .footer {
     background-color: var(--accent-primary);
+    margin-top: 1rem;
 }
 .footer_description  {
     padding: 0 0.5rem;
