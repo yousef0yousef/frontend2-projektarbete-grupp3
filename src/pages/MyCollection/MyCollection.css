@@ -1,0 +1,104 @@
+.note-heading {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.note-form {
+    max-width: 450px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.note-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.note-form select,
+.note-form textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.note-form button {
+    background-color: #2861e8;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.notes-section {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.notes-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.note-card {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-secondary);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.note-card h3 {
+    margin-top: 0;
+}
+
+.note-card p {
+    margin-bottom: 8px;
+}
+
+
+.empty-collection {
+    min-height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.empty-collection-content {
+    text-align: center;
+    background-color: var(--bg-secondary);
+    padding: 35px;
+    border-radius: 10px;
+    max-width: 450px;
+    width: 100%;
+}
+
+.empty-collection-content h1 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.empty-collection-content p {
+    margin-bottom: 12px;
+}
+
+.empty-collection-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 25px;
+    background-color: var(--accent-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.empty-collection-link:hover {
+    background-color: var(--accent-hover);
+}

@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { FavoritesContext } from "../../context/FavoritesContext";
 import Card from "../../components/Card/Card";
+import "./MyCollection.css";
 
 function MyCollection() {
     const { favorites } = useContext(FavoritesContext);
@@ -52,11 +53,15 @@ function MyCollection() {
 
     if (favorites.length === 0) {
         return (
-            <>
-                <h1>Min samling</h1>
-                <p>Du har inga favoriter än</p>
-                <Link to="/">Gå till Hem</Link>
-            </>
+            <section className="empty-collection">
+                <div className="empty-collection-content">
+                    <h1>Min samling</h1>
+                    <p>Du har inga favoriter än</p>
+                    <Link to="/" className="empty-collection-link">
+                        Gå till Hem
+                    </Link>
+                </div>
+            </section>
         );
     }
 
@@ -74,8 +79,8 @@ function MyCollection() {
                 ))}
             </section>
 
-            <h2>Skriv en anteckning</h2>
-            <form onSubmit={handleSubmit}>
+            <h2 className="note-heading">Skriv en anteckning</h2>
+            <form className="note-form" onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="country">Land</label>
                     <select
@@ -124,10 +129,10 @@ function MyCollection() {
             </form>
 
             {notes.length > 0 && (
-                <section>
+                <section className="notes-section">
                     <h2>Mina anteckningar</h2>
                     {notes.map((item) => (
-                        <article key={item.id}>
+                        <article className="note-card" key={item.id}>
                             <h3>{item.countryName}</h3>
                             <p>Betyg: {item.rating}/5</p>
                             <p>{item.text}</p>
