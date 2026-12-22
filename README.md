@@ -7,10 +7,10 @@ Vi valde att använda länder API:et (`https://countries.dev`). Webbplatsen komm
 Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sist kör npm run dev. URL länken du får ska du kopiera och klistra in i din webbläsare 
 
 # Utvecklare
-- Bojan Roll 1 (Översikt)
-- Sam Roll 2 (Detaljvy)
-- Yousef Roll 3 (Sök)
-- Elliot Roll 4 (Min samling)
+- Bojan Roll 1 (Översikt) - github namn: Jeri-JeriJeri
+- Sam Roll 2 (Detaljvy) - github namn: sam-93-gif
+- Yousef Roll 3 (Sök) - github namn: yousef0yousef
+- Elliot Roll 4 (Min samling) - github namn: elliot625
 
 # Kontraktet
 - Card ska ta emot 3 props: name (item.name), flag (item.flags.png) och alphaCode (item.alpha3Code)
