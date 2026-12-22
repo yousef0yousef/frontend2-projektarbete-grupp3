@@ -19,10 +19,14 @@ Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sis
 # Krav (G och VG)
 
 ## Roll 1: Översikt (Bojan)
+Uppfyllda krav:
+
+G: 
 - Startsidan hämtar en lista från API:et med useEffect och fetch och visar den med Card-komponenten.
 - Bygger Card-komponenten enligt kontraktet, så att de andra rollerna kan använda den.
 - Ett klick på ett kort leder till detaljvyn för objektet.
 - En Header med navigering (NavLink) till alla sidor i appen, där den aktiva sidan syns.
+
 VG:
 - Mörkt läge med en egen ThemeContext och provider. Användaren växlar läge i Headern och hela appen byter tema.
 - Valt tema sparas i localStorage och finns kvar efter omladdning.
