@@ -1,15 +1,7 @@
 Grupp 3
 
-
-README i repot ska innehålla:
-- en kort beskrivning av appen och vilket API ni använder 
-- hur man startar projektet lokalt (Fråga Brandon hur mycket i detalj ska vi beskriva )
-- vem som har vilken roll (klar)
-- kontraktet för Card och favoriter
-- vilka krav (G och VG) varje person har uppfyllt.
-
 # Inledning
-Vi valde att använda länder API:et. Webbplatesn kommer visa alla länder som är i oceania regionet och när man klickar på knappen "visa mer info" kommer en ny sida öppnas som kommer visa information om landet. Man kan söka genom vår "sök" webbsidan och lägga till favorit länder till sin samling och kan se de i min-samling webbsidan
+Vi valde att använda länder API:et (`https://countries.dev`). Webbplatesn kommer visa alla länder som är i oceania regionet och när man klickar på knappen "visa mer info" kommer en ny sida öppnas som kommer visa information om landet. Man kan söka genom vår "sök" webbsidan och lägga till favorit länder till sin samling och kan se de i min-samling webbsidan
 
 # Starta Projektet
 Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sist kör npm run dev. URL länken du får ska du kopiera och klistra in i din webbläsare 
@@ -21,6 +13,29 @@ Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sis
 - Elliot Roll 4 (Min samling)
 
 # Kontraktet
-- Card ska ta emot 3 props. Name, Flags och alpha3Code
-- Favoriter kommer sparas i localStorage State
+- Card ska ta emot 3 props: name (item.name), flag (item.flags.png) och alphaCode (item.alpha3Code)
+- Favoriter hanteras med FavoritesContext (localstorage) och innehåller: favorites, addFavorite och isFavorite.
+
+# Krav (G och VG)
+
+## Roll 1: Översikt (Bojan)
+(Fyll i G och VG krav här)
+
+## Roll 2: Detaljvy (Sam)
+(Fyll i G och VG krav här)
+
+## Roll 3: Sök (Yousef)
+- Sökformulär med kontrollerat inputfält (value och onChange i state).
+- Hämtar länder från `https://countries.dev/region/oceania` och visar laddningsmeddelande och felmeddelande.
+- Visar ett tydligt meddelande om sökfältet är tomt.
+- Visar ett meddelande om inga träffar hittas.
+- Visar sökresultaten med den gemensamma 'Card' komponenten.
+
+VG:
+- Sparar de 5 senaste sökningarna i localstorage (recentSavedSearches) och visar dem som klickbara knappar för att söka igen.
+- Korten i sökresultatet använder FavoritesContext via AddFavoriteButton så att man ser vilka länder som är favoriter och kan lägga till eller ta bort dem direkt.
+
+## Roll 4: Min samling (Elliot)
+(Fyll i G och VG krav här)
+
 
