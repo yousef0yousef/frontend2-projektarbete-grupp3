@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { FavoritesContext } from "../../context/FavoritesContext";
 import Card from "../../components/Card/Card";
-import "./MyCollection.css";
+import styles from "./MyCollection.module.css";
 
 function MyCollection() {
     const { favorites } = useContext(FavoritesContext);
@@ -53,11 +53,11 @@ function MyCollection() {
 
     if (favorites.length === 0) {
         return (
-            <section className="empty-collection">
-                <div className="empty-collection-content">
+            <section className={styles["empty-collection"]}>
+                <div className={styles["empty-collection-content"]}>
                     <h1>Min samling</h1>
                     <p>Du har inga favoriter än</p>
-                    <Link to="/" className="empty-collection-link">
+                    <Link to="/" className={styles["empty-collection-link"]}>
                         Gå till Hem
                     </Link>
                 </div>
@@ -68,7 +68,7 @@ function MyCollection() {
     return (
         <>
             <h1>Min samling</h1>
-            <section>
+            <section className={styles["favorites-section"]}>
                 {favorites.map((fav) => (
                     <Card
                         key={fav.alpha3Code}
@@ -79,8 +79,8 @@ function MyCollection() {
                 ))}
             </section>
 
-            <h2 className="note-heading">Skriv en anteckning</h2>
-            <form className="note-form" onSubmit={handleSubmit}>
+            <h2 className={styles["note-heading"]}>Skriv en anteckning</h2>
+            <form className={styles["note-form"]} onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="country">Land</label>
                     <select
@@ -125,14 +125,16 @@ function MyCollection() {
                     {errors.note && <p role="alert">{errors.note}</p>}
                 </div>
 
-                <button type="submit">Spara anteckning</button>
+                <button type="submit" className={styles["submit-button"]}>
+                    Spara anteckning
+                </button>
             </form>
 
             {notes.length > 0 && (
-                <section className="notes-section">
+                <section className={styles["notes-section"]}>
                     <h2>Mina anteckningar</h2>
                     {notes.map((item) => (
-                        <article className="note-card" key={item.id}>
+                        <article className={styles["note-card"]} key={item.id}>
                             <h3>{item.countryName}</h3>
                             <p>Betyg: {item.rating}/5</p>
                             <p>{item.text}</p>
