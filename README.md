@@ -47,6 +47,16 @@ VG:
 - Korten i sökresultatet använder FavoritesContext via AddFavoriteButton så att man ser vilka länder som är favoriter och kan lägga till eller ta bort dem direkt.
 
 ## Roll 4: Min samling (Elliot)
-(Fyll i G och VG krav här)
+
+(G):
+
+- Sidan visar användarens favoriter med Card-komponenten.
+- Visar ett tomt läge med meddelandet "Du har inga favoriter än" och en länk till översikten.
+- Användaren kan skriva en egen anteckning och ge ett betyg mellan 1–5 till en favorit.
+- Formuläret har validering av obligatoriska fält med tydliga felmeddelanden.
+- Favoriterna hämtas från FavoritesContext med useContext.
+
+(VG):
+- Anteckningar och betyg sparas i state, men inte i localStorage.
 
 
