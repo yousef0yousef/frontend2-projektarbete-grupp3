@@ -1,7 +1,7 @@
 Grupp 3
 
 # Inledning
-Vi valde att använda länder API:et (`https://countries.dev`). Webbplatesn kommer visa alla länder som är i oceania regionet och när man klickar på knappen "visa mer info" kommer en ny sida öppnas som kommer visa information om landet. Man kan söka genom vår "sök" webbsidan och lägga till favorit länder till sin samling och kan se de i min-samling webbsidan
+Vi valde att använda länder API:et (`https://countries.dev`). Webbplatsen kommer visa alla länder som är i oceania regionet och när man klickar på knappen "visa mer info" kommer en ny sida öppnas som kommer visa information om landet. Man kan söka genom vår "sök" webbsidan och lägga till favorit länder till sin samling och kan se de i min-samling webbsidan
 
 # Starta Projektet
 Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sist kör npm run dev. URL länken du får ska du kopiera och klistra in i din webbläsare 
@@ -19,7 +19,14 @@ Först ska du klona vår repo. Sen i terminalen ska du köra npm install och sis
 # Krav (G och VG)
 
 ## Roll 1: Översikt (Bojan)
-(Fyll i G och VG krav här)
+- Startsidan hämtar en lista från API:et med useEffect och fetch och visar den med Card-komponenten.
+- Bygger Card-komponenten enligt kontraktet, så att de andra rollerna kan använda den.
+- Ett klick på ett kort leder till detaljvyn för objektet.
+- En Header med navigering (NavLink) till alla sidor i appen, där den aktiva sidan syns.
+VG:
+- Mörkt läge med en egen ThemeContext och provider. Användaren växlar läge i Headern och hela appen byter tema.
+- Valt tema sparas i localStorage och finns kvar efter omladdning.
+
 
 ## Roll 2: Detaljvy (Sam)
 (Fyll i G och VG krav här)
