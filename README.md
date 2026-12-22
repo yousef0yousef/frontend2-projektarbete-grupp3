@@ -33,7 +33,19 @@ VG:
 
 
 ## Roll 2: Detaljvy (Sam)
-(Fyll i G och VG krav här)
+G-krav:
+- Gjort en sida som visar information om ett land.
+- Hämtar information från API:et.
+- Visar landets namn, flagga, huvudstad och befolkning.
+- Lagt till en tillbaka-knapp.
+- Lagt till en favoritknapp.
+
+VG-krav:
+- Man kan lägga till och ta bort länder som favoriter.
+- Favoriterna sparas så att de finns kvar när man laddar om sidan.
+- Favoriterna visas i Min samling.
+
+
 
 ## Roll 3: Sök (Yousef)
 - Sökformulär med kontrollerat inputfält (value och onChange i state).
@@ -58,5 +70,6 @@ VG:
 
 (VG):
 - Anteckningar och betyg sparas i state, men inte i localStorage.
+
 
 
